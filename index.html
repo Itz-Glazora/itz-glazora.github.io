@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT'Z GLAZORA | Luxury Handmade Creations</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+:root{--wine:#310912;--wine2:#521525;--gold:#e9bf78;--cream:#fdd39df3;--text:#3b1720}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:var(--cream);color:var(--text)}
+button,input,textarea,select{font-family:inherit}
+button{cursor:pointer}
+.intro{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle,#591b2c,#1c050b);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 1s,visibility 1s}
+.intro img{width:min(82vw,340px);border-radius:18px;border:2px solid var(--gold);box-shadow:0 12px 35px rgba(0,0,0,.45)}
+.intro p{color:var(--gold);letter-spacing:4px;font-size:11px;margin-top:22px;text-align:center}
+.intro.hide{opacity:0;visibility:hidden}
+.skip{position:absolute;bottom:30px;right:25px;padding:9px 18px;background:transparent;color:white;border:1px solid var(--gold)}
+.topbar{background:var(--wine);color:var(--gold);text-align:center;padding:9px;font-size:10px;letter-spacing:2px}
+header{background:#fffaf4;min-height:80px;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #eadcc8;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:2px;font-weight:600}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:contain}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--wine);font-size:11px}
+.contact,.admin-trigger{border:1px solid var(--gold);background:var(--wine);color:var(--gold);padding:10px 15px;font-size:10px}
+.cart-button{background:transparent;border:1px solid var(--gold);padding:10px 15px;color:var(--wine);font-size:11px}
+.hero{min-height:550px;padding:75px 10%;background:linear-gradient(120deg,#fff9f0,#f0e3d1);display:flex;justify-content:space-between;align-items:center;gap:30px}
+.hero-content{max-width:520px}
+.eyebrow{color:#a47b42;font-size:10px;letter-spacing:3px;font-weight:600}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(55px,7vw,85px);line-height:.95;color:var(--wine);margin:25px 0}
+.hero h1 em,.section-title em{color:#b38a50;font-weight:400}
+.hero-content p{font-size:13px;color:#795e55;line-height:2}
+.gold-btn{display:inline-block;margin-top:25px;background:linear-gradient(110deg,#bd9659,#ead09b);color:#35121a;padding:14px 23px;text-decoration:none;font-size:11px;border:0}
+.hero-art{width:min(38vw,350px);aspect-ratio:1;border:1px solid var(--gold);border-radius:50%;padding:15px}
+.hero-art img{width:100%;height:100%;border-radius:50%;object-fit:contain}
+section.collections,.about{padding:75px 8%;text-align:center}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:48px;margin:15px 0;color:var(--wine)}
+.description{color:#806d65;font-size:12px;line-height:2}
+.category-grid,.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:38px;text-align:left}
+.category-card,.product-card{background:#fffaf4;border:1px solid #e5d2b6;overflow:hidden}
+.category-card{cursor:pointer}
+.category-card img,.product-card img{width:100%;height:220px;object-fit:cover;display:block;background:#f0e3d1}
+.category-card-info,.product-info{padding:17px}
+.category-card h3,.product-card h3{font:26px 'Cormorant Garamond',serif;color:var(--wine)}
+.category-card p,.product-card p{font-size:11px;color:#806d65;line-height:1.8;margin-top:5px}
+.product-price{font-weight:600;color:var(--wine);font-size:16px;margin:10px 0}
+.old-price{text-decoration:line-through;color:#999;font-size:11px;margin-left:7px}
+.small-btn{border:1px solid var(--gold);background:var(--wine);color:white;padding:10px 18px;font-size:11px;letter-spacing:1px}
+.category-detail{display:none;margin:25px auto;padding:25px;max-width:850px;background:#fffaf4;border:1px solid #e5d2b6;text-align:left}
+.category-detail.show{display:block}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.chip{padding:8px 14px;border:1px solid var(--gold);background:white;color:var(--wine);font-size:11px;cursor:pointer}
+.chip.active{background:var(--wine);color:var(--gold)}
+.custom{background:var(--wine);color:white;padding:75px 12%;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.custom h2{font:60px 'Cormorant Garamond',serif;margin:20px 0}
+.custom h2 em{color:var(--gold)}
+.custom p{font-size:12px;line-height:2;color:#e2d0c4;max-width:430px}
+.symbol{font:130px 'Cormorant Garamond',serif;color:var(--gold);border:1px solid var(--gold);border-radius:50%;width:200px;height:200px;display:grid;place-items:center}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:900px;margin:40px auto}
+.feature{padding:25px 12px;border-top:1px solid var(--gold)}
+.feature span{font-size:27px;color:#b38a50}
+.feature h3{font:23px 'Cormorant Garamond',serif;margin:12px}
+.feature p{font-size:11px;color:#806d65}
+footer{background:#20070e;color:#e9d5b7;padding:45px 20px;text-align:center}
+.footer-logo{font:32px 'Cormorant Garamond',serif;letter-spacing:3px;color:var(--gold)}
+footer p,footer small{font-size:11px;margin:12px}
+footer small{display:block;color:#a99583}
+/* CART */
+.cart-panel{display:none;position:fixed;inset:0;background:#0008;z-index:500;justify-content:flex-end}
+.cart-panel.show{display:flex}
+.cart-box{width:min(480px,100%);height:100%;overflow:auto;background:var(--cream);padding:25px}
+.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold);padding-bottom:15px}
+.cart-head h2{font:32px 'Cormorant Garamond',serif;color:var(--wine)}
+.close-btn{background:none;border:0;font-size:25px;color:var(--wine)}
+.cart-item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid #e5d2b6}
+.cart-item img{width:75px;height:75px;object-fit:cover}
+.cart-item-info{flex:1;font-size:12px}
+.qty-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qty-row button{padding:3px 9px;border:1px solid var(--gold);background:white}
+.cart-total{padding:20px 0;line-height:2;font-size:13px}
+.cart-total strong{color:var(--wine)}
+.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #dfcdb4;background:white;font-size:12px}
+.checkout-form label{font-size:11px;color:#795e55}
+.checkout-form textarea{height:75px}
+.checkout-form button{width:100%}
+/* LUXURY BURGUNDY + CREAM SPIN WHEEL */
+.spin-section{padding:65px 8%;text-align:center;background:#f4eadc}
+.wheel-wrap{position:relative;width:min(320px,86vw);height:min(320px,86vw);margin:32px auto 26px}
+.wheel-pointer{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:32px solid var(--gold);z-index:10;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.wheel-pointer::after{content:"";position:absolute;top:-34px;left:-6px;width:12px;height:12px;background:var(--wine);border:2px solid var(--gold);border-radius:50%}
+.wheel-svg{width:100%;height:100%;border-radius:50%;box-shadow:0 10px 30px rgba(49,9,18,.28);border:7px solid var(--gold);background:var(--wine);transition:transform 4s cubic-bezier(.15,.75,.1,1);display:block}
+.wheel-center-cap{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#591b2c,#260710);border:3px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:600 11px 'Poppins',sans-serif;letter-spacing:1.5px;box-shadow:0 4px 12px rgba(0,0,0,.4);z-index:5;pointer-events:none}
+/* ADMIN LOGIN MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:#0009;z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.login-box{background:var(--cream);border:1px solid var(--gold);padding:32px;width:min(400px,100%);text-align:center}
+.login-box h2{font:34px 'Cormorant Garamond',serif;color:var(--wine);margin-bottom:8px}
+.login-box p{font-size:11px;color:#806d65;margin-bottom:20px}
+.login-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #dfcdb4;background:#fff;font-size:12px}
+.login-msg{font-size:11px;color:#7a1d2b;margin-top:10px;min-height:16px}
+/* ADMIN */
+.admin-panel{display:none;padding:45px 6%;background:#f4eadc;border-top:3px solid var(--gold)}
+.admin-panel.show{display:block}
+.admin-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:20px}
+.admin-heading h2{font:42px 'Cormorant Garamond',serif;color:var(--wine)}
+.admin-note{background:#fffaf4;border-left:3px solid var(--gold);padding:12px;margin-bottom:20px;font-size:11px;line-height:1.8}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.admin-tabs button{padding:10px 15px;border:1px solid var(--gold);background:white;color:var(--wine);font-size:10px}
+.admin-tabs button.active{background:var(--wine);color:var(--gold)}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-form,.admin-category{background:#fffaf4;border:1px solid #e5d2b6;padding:20px;margin-bottom:18px}
+.admin-form h3,.admin-category h3{font:26px 'Cormorant Garamond',serif;color:var(--wine);margin-bottom:15px}
+.admin-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-fields label{display:block;font-size:11px;color:#795e55;margin-bottom:5px}
+.admin-fields input,.admin-fields textarea,.admin-fields select{width:100%;padding:11px;border:1px solid #dfcdb4;background:white;font-size:12px}
+.admin-fields textarea{min-height:65px}
+.full{grid-column:1/-1}
+.admin-btn{border:1px solid var(--gold);background:var(--wine);color:#fff8ef;padding:10px 14px;cursor:pointer;font-size:10px;margin:5px 4px 0 0}
+.admin-btn.secondary{background:transparent;color:var(--wine)}
+.admin-btn.danger{background:#7a1d2b;border-color:#7a1d2b}
+.admin-list{margin-top:15px}
+.admin-row{background:white;border:1px solid #e5d2b6;padding:14px;margin:10px 0;font-size:12px}
+.admin-row img{width:55px;height:55px;object-fit:cover;vertical-align:middle;margin-right:12px}
+.admin-row strong{color:var(--wine)}
+.admin-row input{padding:8px;border:1px solid #dfcdb4}
+.status{font-size:10px;color:#806d65}
+@media(max-width:750px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero{flex-direction:column;text-align:center;padding:60px 7%}
+ .hero-art{width:min(75vw,300px)}
+ .custom{flex-direction:column;text-align:center}
+ .symbol{width:145px;height:145px;font-size:90px}
+ .features{grid-template-columns:1fr}
+ .admin-fields{grid-template-columns:1fr}
+ .full{grid-column:auto}
+
+ /* Phone ma 2 category & 2 product baju-baju ma */
+ .category-grid, .product-grid{
+   grid-template-columns: repeat(2, 1fr);
+   gap: 12px;
+   margin-top: 25px;
+ }
+ .category-card img, .product-card img{
+   height: 145px;
+ }
+ .category-card-info, .product-info{
+   padding: 12px;
+ }
+ .category-card h3, .product-card h3{
+   font-size: 20px;
+ }
+ .category-card p, .product-card p{
+   font-size: 10px;
+ }
+ section.collections, .about{
+   padding: 55px 4%;
+ }
+}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+<img src="sherubhai.png" alt="Branding by Sheru Bhai">
+<p>BRANDING BY SHERU BHAI · IT'Z GLAZORA</p>
+<button class="skip" onclick="hideIntro()">SKIP INTRO</button>
+</div>
+
+<div class="topbar">HANDCRAFTED WITH LOVE · MADE JUST FOR YOU</div>
+<header>
+<div class="brand"><img src="logo.webp" alt="Logo"><span>IT'Z GLAZORA</span></div>
+<nav>
+<a href="#home">HOME</a><a href="#collections">COLLECTIONS</a><a href="#products">PRODUCTS</a><a href="#spin">SPIN & WIN</a><a href="#custom">CUSTOM DESIGN</a>
+</nav>
+<button class="cart-button" onclick="openCart()">CART (<span id="cartCount">0</span>)</button>
+<button class="contact" onclick="contactWhatsApp()">CONTACT</button>
+<button class="admin-trigger" id="adminBtn" onclick="toggleAdmin()" style="display:none">ADMIN</button>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<span class="eyebrow">ART THAT REFLECTS YOU</span>
+<h1>Crafted with<br><em>your aura.</em></h1>
+<p>Discover thoughtfully handcrafted creations, made to add a little magic to your everyday moments.</p>
+<a class="gold-btn" href="#collections">EXPLORE COLLECTIONS</a>
+</div>
+<div class="hero-art"><img src="logo.webp" alt="It'z Glazora"></div>
+</section>
+
+<section class="collections" id="collections">
+<span class="eyebrow">THE ART OF DETAIL</span>
+<h2 class="section-title">Our <em>Collections</em></h2>
+<p class="description">Explore our handcrafted collections, thoughtfully created for you.</p>
+<div class="category-grid" id="categoryGrid"></div>
+<div class="category-detail" id="categoryDetail"></div>
+</section>
+
+<section class="collections" id="products" style="background:#f4eadc">
+<span class="eyebrow">MADE WITH LOVE</span>
+<h2 class="section-title">Our <em>Products</em></h2>
+<p class="description">Find something beautiful, made just for you.</p>
+<div class="chips" id="productFilters" style="justify-content:center"></div>
+<div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="spin-section" id="spin">
+<span class="eyebrow">A LITTLE SURPRISE FOR YOU</span>
+<h2 class="section-title">Spin & <em>Win</em></h2>
+<p class="description">Try your luck once every 24 hours! Orders above ₹2,000 get a FREE GIFT.</p>
+
+<div class="wheel-wrap">
+  <div class="wheel-pointer"></div>
+  <svg id="wheelSvg" class="wheel-svg" viewBox="0 0 300 300">
+    <!-- Slice 0: 10% OFF (Burgundy) -->
+    <path d="M150,150 L150,0 A150,150 0 0,1 279.9,75 Z" fill="#310912" stroke="#d5b071" stroke-width="1.5"/>
+    <!-- Slice 1: 20% OFF (Cream) -->
+    <path d="M150,150 L279.9,75 A150,150 0 0,1 279.9,225 Z" fill="#fff8ef" stroke="#d5b071" stroke-width="1.5"/>
+    <!-- Slice 2: FREE SHIP (Burgundy) -->
+    <path d="M150,150 L279.9,225 A150,150 0 0,1 150,300 Z" fill="#4a1120" stroke="#d5b071" stroke-width="1.5"/>
+    <!-- Slice 3: 30% OFF (Cream) -->
+    <path d="M150,150 L150,300 A150,150 0 0,1 20.1,225 Z" fill="#fff8ef" stroke="#d5b071" stroke-width="1.5"/>
+    <!-- Slice 4: 40% OFF (Burgundy) -->
+    <path d="M150,150 L20.1,225 A150,150 0 0,1 20.1,75 Z" fill="#310912" stroke="#d5b071" stroke-width="1.5"/>
+    <!-- Slice 5: ₹400 OFF (Cream) -->
+    <path d="M150,150 L20.1,75 A150,150 0 0,1 150,0 Z" fill="#fff8ef" stroke="#d5b071" stroke-width="1.5"/>
+
+    <!-- Slice Labels -->
+    <text x="150" y="60" text-anchor="middle" fill="#fff8ef" font-size="14" font-weight="600" font-family="Poppins,sans-serif" transform="rotate(30 150 150)">10% OFF</text>
+    <text x="150" y="60" text-anchor="middle" fill="#310912" font-size="14" font-weight="600" font-family="Poppins,sans-serif" transform="rotate(90 150 150)">20% OFF</text>
+    <text x="150" y="54" text-anchor="middle" fill="#fff8ef" font-size="12" font-weight="600" font-family="Poppins,sans-serif" transform="rotate(150 150 150)">FREE</text>
+    <text x="150" y="70" text-anchor="middle" fill="#d5b071" font-size="11" font-weight="600" font-family="Poppins,sans-serif" transform="rotate(150 150 150)">SHIPPING</text>
+    <text x="150" y="60" text-anchor="middle" fill="#310912" font-size="14" font-weight="600" font-family="Poppins,sans-serif" transform="rotate(210 150 150)">30% OFF</text>
+    <text x="150" y="60" text-anchor="middle" fill="#fff8ef" font-size="14" font-weight="600" font-family="Poppins,sans-serif" transform="rotate(270 150 150)">40% OFF</text>
+    <text x="150" y="54" text-anchor="middle" fill="#310912" font-size="13" font-weight="600" font-family="Poppins,sans-serif" transform="rotate(330 150 150)">₹400</text>
+    <text x="150" y="70" text-anchor="middle" fill="#a47b42" font-size="11" font-weight="600" font-family="Poppins,sans-serif" transform="rotate(330 150 150)">OFF</text>
+  </svg>
+  <div class="wheel-center-cap">GLAZORA</div>
+</div>
+
+<button class="small-btn" id="spinButton" onclick="spinWheel()">SPIN NOW</button>
+<p id="spinResult" style="margin-top:15px;font-size:13px;color:var(--wine);line-height:1.8"></p>
+</section>
+
+<section class="custom" id="custom">
+<div>
+<span class="eyebrow" style="color:var(--gold)">MADE EXCLUSIVELY FOR YOU</span>
+<h2>Your vision.<br><em>Our craft.</em></h2>
+<p>Have something special in mind? Let's bring your imagination to life with a personalised handmade creation.</p>
+<a class="gold-btn" href="#" onclick="contactWhatsApp();return false">REQUEST A CUSTOM ORDER</a>
+</div>
+<div class="symbol">✧</div>
+</section>
+
+<section class="about" id="about">
+<span class="eyebrow">A LITTLE ABOUT US</span>
+<h2 class="section-title">Made with <em>Meaning</em></h2>
+<p class="description">Every piece tells a story. We create with patience, passion and a love for details.</p>
+<div class="features">
+<div class="feature"><span>✧</span><h3>Handcrafted</h3><p>Made with care, one piece at a time.</p></div>
+<div class="feature"><span>♡</span><h3>Personalised</h3><p>Created to reflect your unique style.</p></div>
+<div class="feature"><span>◇</span><h3>Made to Last</h3><p>Thoughtful creations for meaningful moments.</p></div>
+</div>
+</section>
+
+<footer>
+<div class="footer-logo">IT'Z GLAZORA</div>
+<p>Handcrafted creations, made for your aura.</p>
+<small id="secretFooter" onclick="secretAdminTap()" style="cursor:default">© 2026 IT'Z GLAZORA. ALL RIGHTS RESERVED.</small>
+</footer>
+
+<!-- CART PANEL -->
+<div class="cart-panel" id="cartPanel" onclick="if(event.target===this)closeCart()">
+<div class="cart-box">
+<div class="cart-head"><h2>Your Shopping Bag</h2><button class="close-btn" onclick="closeCart()">×</button></div>
+<div id="cartItems"></div>
+<div class="cart-total" id="cartTotals"></div>
+<form class="checkout-form" id="checkoutForm">
+<h3 style="font:27px 'Cormorant Garamond',serif;color:var(--wine);margin:15px 0">Delivery Details</h3>
+<label>Full Name *</label><input id="customerName" required placeholder="Your full name">
+<label>Mobile Number *</label><input id="customerPhone" required type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 digit mobile number">
+<label>Full Address *</label><textarea id="customerAddress" required placeholder="House no, street, area, city, state"></textarea>
+<label>Pincode *</label><input id="customerPincode" required maxlength="6" pattern="[0-9]{6}" placeholder="6 digit pincode" oninput="updateCart()">
+<label>Additional Note (Optional)</label><textarea id="customerNote" placeholder="Any special instructions?"></textarea>
+<button class="gold-btn" type="submit">PLACE ORDER ON WHATSAPP</button>
+<p style="font-size:10px;color:#806d65;margin-top:10px">Your order is saved online and prepared in WhatsApp. You can review and send the message.</p>
+</form>
+</div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+<div class="login-box">
+<h2>Admin <em style="color:#b38a50">Login</em></h2>
+<p>Sign in with your Supabase admin account.</p>
+<form onsubmit="handleAdminLogin(event)">
+<input type="email" id="adminEmail" required placeholder="Admin Email">
+<input type="password" id="adminPassword" required placeholder="Password">
+<button type="submit" class="gold-btn" style="width:100%;margin-top:12px">LOGIN</button>
+<button type="button" class="admin-btn secondary" style="width:100%;margin-top:8px" onclick="closeLoginModal()">CANCEL</button>
+<div class="login-msg" id="loginMsg"></div>
+</form>
+</div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<section class="admin-panel" id="adminPanel">
+<div class="admin-heading">
+<h2>Admin <em style="color:#b38a50">Dashboard</em></h2>
+<div>
+<button class="admin-btn secondary" onclick="handleLogout()">LOGOUT</button>
+<button class="admin-btn secondary" onclick="closeAdmin()">CLOSE DASHBOARD</button>
+</div>
+</div>
+<div class="admin-note">Connected live to <strong>Supabase</strong>. Categories, Products, Shipping Rates & Orders sync online for all customers.</div>
+<div class="admin-tabs">
+<button class="active" onclick="showAdminTab('categoriesTab',this)">CATEGORIES</button>
+<button onclick="showAdminTab('productsTab',this)">PRODUCTS</button>
+<button onclick="showAdminTab('shippingTab',this)">SHIPPING</button>
+<button onclick="showAdminTab('ordersTab',this)">ORDERS</button>
+</div>
+
+<!-- CATEGORY ADMIN -->
+<div class="admin-section active" id="categoriesTab">
+<form class="admin-form" id="categoryForm">
+<h3 id="categoryFormTitle">Add New Category</h3>
+<div class="admin-fields">
+<div><label>Category Name *</label><input id="categoryName" required placeholder="e.g. Resin Products"></div>
+<div><label>Category Image (Uploads to Supabase)</label><input id="categoryImage" type="file" accept="image/*"></div>
+<div><label>Sort Order</label><input id="categorySort" type="number" value="0"></div>
+<div><label>Status</label><select id="categoryActive"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+</div>
+<button class="admin-btn" type="submit" id="categorySaveBtn">SAVE CATEGORY</button>
+<button class="admin-btn secondary" type="button" onclick="resetCategoryForm()">CANCEL</button>
+<span class="status" id="categoryStatus" style="margin-left:10px"></span>
+</form>
+<div id="adminCategoryList" class="admin-list"></div>
+</div>
+
+<!-- PRODUCT ADMIN -->
+<div class="admin-section" id="productsTab">
+<form class="admin-form" id="productForm">
+<h3 id="productFormTitle">Add New Product</h3>
+<div class="admin-fields">
+<div><label>Product Name *</label><input id="productName" required placeholder="Product name"></div>
+<div><label>Product Image (Uploads to Supabase)</label><input id="productImage" type="file" accept="image/*"></div>
+<div><label>Category *</label><select id="productCategory" required></select></div>
+<div><label>Subcategory</label><select id="productSubcategory"></select></div>
+<div><label>Price (₹) *</label><input id="productPrice" type="number" min="0" required></div>
+<div><label>Discount Price (₹)</label><input id="productDiscount" type="number" min="0" placeholder="Optional"></div>
+<div><label>Stock Quantity</label><input id="productStock" type="number" min="0" value="10"></div>
+<div><label>Status</label><select id="productActive"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+<div class="full"><label>Description</label><textarea id="productDescription" placeholder="Describe your product"></textarea></div>
+</div>
+<button class="admin-btn" type="submit" id="productSaveBtn">SAVE PRODUCT</button>
+<button class="admin-btn secondary" type="button" onclick="resetProductForm()">CANCEL</button>
+<span class="status" id="productStatus" style="margin-left:10px"></span>
+</form>
+<div id="adminProductList" class="admin-list"></div>
+</div>
+
+<!-- SHIPPING ADMIN -->
+<div class="admin-section" id="shippingTab">
+<div class="admin-form">
+<h3>Shipping Settings (Supabase)</h3>
+<div class="admin-fields">
+<div><label>Default Shipping Charge (₹)</label><input type="number" id="defaultShipping" min="0"></div>
+<div class="full"><label>Pincode-wise shipping rates</label><textarea id="shippingRules" placeholder="One rule per line: PINCODE:AMOUNT&#10;Example: 382010:60&#10;380001:80"></textarea></div>
+</div>
+<p class="status" style="margin-top:10px">Enter one pincode and shipping charge per line. If a pincode is not listed, the default charge will apply.</p>
+<button class="admin-btn" onclick="saveShipping()">SAVE SHIPPING SETTINGS</button>
+<span class="status" id="shippingStatus" style="margin-left:10px"></span>
+</div>
+</div>
+
+<!-- ORDERS ADMIN -->
+<div class="admin-section" id="ordersTab">
+<div class="admin-form">
+<h3>Online Orders (Supabase)</h3>
+<p class="status">All customer orders placed on the website appear here.</p>
+<div id="adminOrdersList"></div>
+</div>
+</div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://sncaxgsrepgcknjmylfp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_IDdzaUCMFaix_v3TywmCTA_DAmEnGtu";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const WHATSAPP_NUMBER="919574601707";
+
+const DB={
+ cart:"glazora_cart_v3",
+ coupon:"glazora_coupon_v3",
+ spun:"glazora_spun_v3"
+};
+let categories=[],products=[],cart=[],orders=[],shipping={default:80,rules:{}};
+let editingCategory=null,editingProduct=null,activeFilter="all",appliedCoupon="",isAdminLoggedIn=false;
+
+function getData(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
+function saveData(key,data){try{localStorage.setItem(key,JSON.stringify(data));return true}catch(e){return false}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function hideIntro(){document.getElementById("intro").classList.add("hide")}
+
+/* === HIDDEN ADMIN ACCESS === */
+let adminTapCount=0,adminTapTimer=null;
+function secretAdminTap(){
+ adminTapCount++;
+ clearTimeout(adminTapTimer);
+ adminTapTimer=setTimeout(()=>adminTapCount=0,1500);
+ if(adminTapCount>=5){
+  adminTapCount=0;
+  toggleAdmin();
+ }
+}
+async function checkAdminButtonVisibility(){
+ const btn=document.getElementById("adminBtn");
+ if(!btn)return;
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(session){
+  const {data:profile}=await supabaseClient.from("profiles").select("role").eq("user_id",session.user.id).single();
+  if(profile?.role==="admin"){
+   isAdminLoggedIn=true;
+   btn.style.display="inline-block";
+   return;
+  }
+ }
+ btn.style.display="none";
+}
+
+window.addEventListener("load",async()=>{
+ setTimeout(hideIntro,2000);
+ cart=getData(DB.cart,[]);
+ const savedCoupon=getData(DB.coupon,"");
+ appliedCoupon=savedCoupon?.code||"";
+ await Promise.all([loadCategoriesFromSupabase(), loadProductsFromSupabase(), loadShippingFromSupabase(), checkAdminButtonVisibility()]);
+ renderAll();
+ if(window.location.hash==="#admin") toggleAdmin();
+});
+window.addEventListener("hashchange",()=>{
+ if(window.location.hash==="#admin") toggleAdmin();
+});
+
+function contactWhatsApp(){window.open("https://wa.me/"+WHATSAPP_NUMBER,"_blank")}
+
+/* === SUPABASE ADMIN AUTH === */
+async function toggleAdmin(){
+ const p=document.getElementById("adminPanel");
+ if(p.classList.contains("show")){closeAdmin();return}
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(session){
+  const {data:profile}=await supabaseClient.from("profiles").select("role").eq("user_id",session.user.id).single();
+  if(profile?.role==="admin"){
+   isAdminLoggedIn=true;
+   document.getElementById("adminBtn").style.display="inline-block";
+   p.classList.add("show");
+   await loadOrdersFromSupabase();
+   renderAdmin();
+   p.scrollIntoView({behavior:"smooth"});
+   return;
+  }
+  await supabaseClient.auth.signOut();
+ }
+ document.getElementById("loginModal").classList.add("show");
+}
+function closeAdmin(){document.getElementById("adminPanel").classList.remove("show")}
+function closeLoginModal(){
+ document.getElementById("loginModal").classList.remove("show");
+ document.getElementById("loginMsg").textContent="";
+}
+async function handleAdminLogin(e){
+ e.preventDefault();
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ const msg=document.getElementById("loginMsg");
+ msg.textContent="Logging in...";
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ if(error){msg.textContent=error.message;return}
+ const {data:profile}=await supabaseClient.from("profiles").select("role").eq("user_id",data.user.id).single();
+ if(!profile||profile.role!=="admin"){
+  await supabaseClient.auth.signOut();
+  msg.textContent="Access denied: You are not an admin.";
+  return;
+ }
+ isAdminLoggedIn=true;
+ document.getElementById("adminBtn").style.display="inline-block";
+ closeLoginModal();
+ document.getElementById("adminPanel").classList.add("show");
+ await Promise.all([loadCategoriesFromSupabase(), loadProductsFromSupabase(), loadShippingFromSupabase(), loadOrdersFromSupabase()]);
+ renderAll();
+ document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
+}
+async function handleLogout(){
+ isAdminLoggedIn=false;
+ document.getElementById("adminBtn").style.display="none";
+ await supabaseClient.auth.signOut();
+ closeAdmin();
+}
+function showAdminTab(id,button){
+ document.querySelectorAll(".admin-section").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".admin-tabs button").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");button.classList.add("active");
+ if(id==="ordersTab" && isAdminLoggedIn) loadOrdersFromSupabase().then(renderAdmin);
+ else renderAdmin();
+}
+
+/* === IMAGE UPLOAD HELPER === */
+async function uploadToSupabase(file, prefix){
+ const fileName=`${prefix}-${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.]/g,"")}`;
+ const {error}=await supabaseClient.storage.from("product-images").upload(fileName,file);
+ if(error) throw new Error(error.message);
+ const {data}=supabaseClient.storage.from("product-images").getPublicUrl(fileName);
+ return data.publicUrl;
+}
+
+/* === SUPABASE CATEGORIES & SUBCATEGORIES === */
+async function loadCategoriesFromSupabase(){
+ const {data,error}=await supabaseClient
+  .from("categories")
+  .select("*")
+  .order("sort_order",{ascending:true})
+  .order("created_at",{ascending:true});
+ if(error){console.error("Category load error:",error);categories=[];return}
+ const rows=data||[];
+ const parents=rows.filter(r=>!r.parent_id);
+ categories=parents.map(p=>({
+  id:p.id,name:p.name,image:p.image_url||"",sort_order:p.sort_order||0,active:p.is_active!==false,
+  subcategories:rows.filter(s=>s.parent_id===p.id).map(s=>({id:s.id,name:s.name}))
+ }));
+}
+
+document.getElementById("categoryForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const status=document.getElementById("categoryStatus");
+ const name=document.getElementById("categoryName").value.trim();
+ const sort_order=Number(document.getElementById("categorySort").value)||0;
+ const is_active=document.getElementById("categoryActive").value==="true";
+ const file=document.getElementById("categoryImage").files[0];
+ if(!name)return;
+ status.textContent="Saving...";
+ try{
+  const old=categories.find(x=>x.id===editingCategory);
+  let image_url=old?.image||null;
+  if(file) image_url=await uploadToSupabase(file,"cat");
+  const slug=name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+Date.now().toString().slice(-4);
+  const res=editingCategory
+   ? await supabaseClient.from("categories").update({name,sort_order,is_active,image_url}).eq("id",editingCategory)
+   : await supabaseClient.from("categories").insert([{name,slug,sort_order,is_active,image_url,parent_id:null}]);
+  if(res.error){status.textContent="Error: "+res.error.message;return}
+  status.textContent="Saved!";
+  resetCategoryForm();
+  await loadCategoriesFromSupabase();
+  renderAll();
+  setTimeout(()=>status.textContent="",2000);
+ }catch(err){status.textContent="Error: "+err.message}
+});
+function resetCategoryForm(){
+ editingCategory=null;document.getElementById("categoryForm").reset();
+ document.getElementById("categoryFormTitle").textContent="Add New Category";
+ document.getElementById("categorySaveBtn").textContent="SAVE CATEGORY";
+}
+function editCategory(id){
+ const x=categories.find(c=>c.id===id);if(!x)return;
+ editingCategory=id;
+ document.getElementById("categoryName").value=x.name;
+ document.getElementById("categorySort").value=x.sort_order||0;
+ document.getElementById("categoryActive").value=String(x.active);
+ document.getElementById("categoryFormTitle").textContent="Edit Category";
+ document.getElementById("categorySaveBtn").textContent="UPDATE CATEGORY";
+ document.getElementById("categoryForm").scrollIntoView({behavior:"smooth"});
+}
+async function deleteCategory(id){
+ if(!confirm("Delete this category and its subcategories?"))return;
+ await supabaseClient.from("categories").delete().eq("parent_id",id);
+ const {error}=await supabaseClient.from("categories").delete().eq("id",id);
+ if(error){alert(error.message);return}
+ await loadCategoriesFromSupabase();renderAll();
+}
+async function toggleCategory(id){
+ const c=categories.find(x=>x.id===id);if(!c)return;
+ const {error}=await supabaseClient.from("categories").update({is_active:!c.active}).eq("id",id);
+ if(error){alert(error.message);return}
+ await loadCategoriesFromSupabase();renderAll();
+}
+async function addSubcategory(id){
+ const name=prompt("Enter subcategory name:");if(!name?.trim())return;
+ const slug=name.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+Date.now().toString().slice(-4);
+ const {error}=await supabaseClient.from("categories").insert([{name:name.trim(),slug,parent_id:id,is_active:true,sort_order:0}]);
+ if(error){alert(error.message);return}
+ await loadCategoriesFromSupabase();renderAll();
+}
+async function editSubcategory(cid,sid){
+ const c=categories.find(x=>x.id===cid);const s=c?.subcategories?.find(x=>x.id===sid);if(!s)return;
+ const name=prompt("Edit subcategory:",s.name);if(!name?.trim())return;
+ const {error}=await supabaseClient.from("categories").update({name:name.trim()}).eq("id",sid);
+ if(error){alert(error.message);return}
+ await loadCategoriesFromSupabase();renderAll();
+}
+async function deleteSubcategory(cid,sid){
+ if(!confirm("Delete this subcategory?"))return;
+ const {error}=await supabaseClient.from("categories").delete().eq("id",sid);
+ if(error){alert(error.message);return}
+ await loadCategoriesFromSupabase();renderAll();
+}
+function renderCategories(){
+ const grid=document.getElementById("categoryGrid");
+ const visible=categories.filter(x=>x.active);
+ if(!visible.length){grid.innerHTML='<div style="grid-column:1/-1" class="description">Our collections are being prepared. Stay tuned!</div>';return}
+ grid.innerHTML=visible.map(c=>`
+ <div class="category-card" onclick="selectCategory('${c.id}')">
+ ${c.image?`<img src="${c.image}" alt="${esc(c.name)}">`:'<div style="height:220px;display:grid;place-items:center;color:#b38a50;font-size:45px">✧</div>'}
+ <div class="category-card-info"><h3>${esc(c.name)}</h3><p style="color:#a47b42;margin-top:10px">${(c.subcategories||[]).length} SUBCATEGORIES ↗</p></div>
+ </div>`).join("");
+}
+function selectCategory(id){
+ activeFilter=id;
+ const c=categories.find(x=>x.id===id);
+ const detail=document.getElementById("categoryDetail");
+ if(!c)return;
+ detail.innerHTML=`<h3 style="font:32px 'Cormorant Garamond',serif;color:var(--wine)">${esc(c.name)}</h3><div class="chips"><button class="chip active" onclick="filterProducts('all')">All Products</button>${(c.subcategories||[]).map(s=>`<button class="chip" onclick="filterSubcategory('${s.id}')">${esc(s.name)}</button>`).join("")}</div>`;
+ detail.classList.add("show");renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+/* === SUPABASE PRODUCTS === */
+async function loadProductsFromSupabase(){
+ const {data,error}=await supabaseClient.from("products").select("*").order("created_at",{ascending:false});
+ if(error){console.error("Product load error:",error);products=[];return}
+ products=(data||[]).map(p=>({
+  id:p.id,
+  name:p.name,
+  categoryId:p.category_id,
+  price:Number(p.price)||0,
+  discount:Number(p.discount_price)||0,
+  stock:Number(p.stock)||0,
+  image:(p.image_urls&&p.image_urls[0])||"",
+  active:p.is_active!==false,
+  description:p.description||""
+ }));
+}
+function updateProductSubcategories(){
+ const cid=document.getElementById("productCategory").value;
+ const c=categories.find(x=>x.id===cid);
+ document.getElementById("productSubcategory").innerHTML='<option value="">No subcategory</option>'+(c?.subcategories||[]).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("");
+}
+document.getElementById("productCategory").addEventListener("change",updateProductSubcategories);
+document.getElementById("productForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const status=document.getElementById("productStatus");
+ const name=document.getElementById("productName").value.trim();
+ const categoryId=document.getElementById("productSubcategory").value || document.getElementById("productCategory").value;
+ const price=Number(document.getElementById("productPrice").value);
+ const discount=Number(document.getElementById("productDiscount").value)||null;
+ const stock=Number(document.getElementById("productStock").value)||0;
+ const is_active=document.getElementById("productActive").value==="true";
+ const description=document.getElementById("productDescription").value.trim();
+ const file=document.getElementById("productImage").files[0];
+ if(!name||!categoryId||price<=0){alert("Enter product name, category and valid price.");return}
+ if(discount && discount>price){alert("Discount price cannot be greater than original price.");return}
+ status.textContent="Saving...";
+ try{
+  const old=products.find(x=>x.id===editingProduct);
+  let imgUrl=old?.image||"";
+  if(file) imgUrl=await uploadToSupabase(file,"prod");
+  if(!imgUrl){status.textContent="";alert("Please upload a product image.");return}
+  const payload={name,category_id:categoryId,price,discount_price:discount,stock,is_active,description,image_urls:[imgUrl]};
+  const res=editingProduct
+   ? await supabaseClient.from("products").update(payload).eq("id",editingProduct)
+   : await supabaseClient.from("products").insert([payload]);
+  if(res.error){status.textContent="Error: "+res.error.message;return}
+  status.textContent="Saved!";
+  resetProductForm();
+  await loadProductsFromSupabase();
+  renderAll();
+  setTimeout(()=>status.textContent="",2000);
+ }catch(err){status.textContent="Error: "+err.message}
+});
+function resetProductForm(){
+ editingProduct=null;document.getElementById("productForm").reset();
+ document.getElementById("productFormTitle").textContent="Add New Product";
+ document.getElementById("productSaveBtn").textContent="SAVE PRODUCT";
+ document.getElementById("productActive").value="true";
+ document.getElementById("productStock").value=10;
+ updateProductSubcategories();
+}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;
+ editingProduct=id;
+ document.getElementById("productName").value=p.name;
+ const parent=categories.find(c=>c.id===p.categoryId || (c.subcategories||[]).some(s=>s.id===p.categoryId));
+ if(parent){
+  document.getElementById("productCategory").value=parent.id;
+  updateProductSubcategories();
+  if(parent.id!==p.categoryId) document.getElementById("productSubcategory").value=p.categoryId;
+ }
+ document.getElementById("productPrice").value=p.price;
+ document.getElementById("productDiscount").value=p.discount||"";
+ document.getElementById("productStock").value=p.stock;
+ document.getElementById("productActive").value=String(p.active);
+ document.getElementById("productDescription").value=p.description||"";
+ document.getElementById("productFormTitle").textContent="Edit Product";
+ document.getElementById("productSaveBtn").textContent="UPDATE PRODUCT";
+ document.getElementById("productForm").scrollIntoView({behavior:"smooth"});
+}
+async function deleteProduct(id){
+ if(!confirm("Delete this product?"))return;
+ const {error}=await supabaseClient.from("products").delete().eq("id",id);
+ if(error){alert(error.message);return}
+ await loadProductsFromSupabase();renderAll();
+}
+function renderProducts(){
+ const grid=document.getElementById("productGrid");
+ let list=products.filter(p=>p.active&&p.stock>0);
+ if(activeFilter!=="all"&&activeFilter){
+  const parent=categories.find(c=>c.id===activeFilter);
+  if(parent){
+   const ids=[parent.id,...(parent.subcategories||[]).map(s=>s.id)];
+   list=list.filter(p=>ids.includes(p.categoryId));
+  }else{
+   list=list.filter(p=>p.categoryId===activeFilter);
+  }
+ }
+ document.getElementById("productFilters").innerHTML=
+ `<button class="chip ${activeFilter==="all"?"active":""}" onclick="filterProducts('all')">ALL</button>`+
+ categories.filter(c=>c.active).map(c=>`<button class="chip ${activeFilter===c.id?"active":""}" onclick="filterProducts('${c.id}')">${esc(c.name)}</button>`).join("");
+ if(!list.length){grid.innerHTML='<p class="description" style="grid-column:1/-1;text-align:center">Products will be available soon. Please check back!</p>';return}
+ grid.innerHTML=list.map(p=>{
+  const price=p.discount>0?p.discount:p.price;
+  return `<div class="product-card">
+  <img src="${p.image}" alt="${esc(p.name)}">
+  <div class="product-info"><h3>${esc(p.name)}</h3><p>${esc(p.description||"Handcrafted with love.")}</p>
+  <div class="product-price">${money(price)} ${p.discount>0?`<span class="old-price">${money(p.price)}</span>`:""}</div>
+  <button class="small-btn" onclick="addToCart('${p.id}')">ADD TO CART</button></div></div>`;
+ }).join("");
+}
+function filterProducts(id){activeFilter=id;renderProducts()}
+function filterSubcategory(id){activeFilter=id;renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+
+/* === SUPABASE SHIPPING === */
+async function loadShippingFromSupabase(){
+ const {data,error}=await supabaseClient.from("shipping_rates").select("*");
+ if(error){console.error("Shipping load error:",error);return}
+ const rules={};let def=80;
+ (data||[]).forEach(r=>{
+  if(r.pincode==="DEFAULT") def=Number(r.shipping_charge)||0;
+  else rules[r.pincode]=Number(r.shipping_charge)||0;
+ });
+ shipping={default:def,rules};
+}
+async function saveShipping(){
+ const status=document.getElementById("shippingStatus");
+ const defaultCharge=Number(document.getElementById("defaultShipping").value)||0;
+ const rows=[{pincode:"DEFAULT",shipping_charge:defaultCharge,is_active:true}];
+ const lines=document.getElementById("shippingRules").value.split("\n");
+ for(const line of lines){
+  if(!line.trim())continue;
+  const parts=line.split(":");
+  const pin=parts[0]?.trim(),amount=Number(parts[1]);
+  if(!/^[0-9]{6}$/.test(pin)||!Number.isFinite(amount)||amount<0){alert("Invalid shipping rule: "+line);return}
+  rows.push({pincode:pin,shipping_charge:amount,is_active:true});
+ }
+ status.textContent="Saving...";
+ await supabaseClient.from("shipping_rates").delete().neq("pincode","__none__");
+ const {error}=await supabaseClient.from("shipping_rates").insert(rows);
+ if(error){status.textContent="Error: "+error.message;return}
+ status.textContent="Saved!";
+ await loadShippingFromSupabase();
+ renderCart();
+ setTimeout(()=>status.textContent="",2000);
+}
+
+/* === CART === */
+function productPrice(p){return Number(p.discount>0?p.discount:p.price)}
+function addToCart(id){
+ const p=products.find(x=>x.id===id);if(!p||p.stock<1)return;
+ const item=cart.find(x=>x.productId===id);
+ if(item){if(item.qty>=p.stock){alert("Only "+p.stock+" available.");return}item.qty++}
+ else cart.push({productId:id,qty:1});
+ saveData(DB.cart,cart);renderCart();alert("Added to cart!");
+}
+function openCart(){document.getElementById("cartPanel").classList.add("show");renderCart()}
+function closeCart(){document.getElementById("cartPanel").classList.remove("show")}
+function changeQty(id,change){
+ const item=cart.find(x=>x.productId===id);const p=products.find(x=>x.id===id);if(!item||!p)return;
+ item.qty+=change;
+ if(item.qty<=0)cart=cart.filter(x=>x.productId!==id);
+ else if(item.qty>p.stock){item.qty=p.stock;alert("Available stock: "+p.stock)}
+ saveData(DB.cart,cart);renderCart();
+}
+function cartSubtotal(){return cart.reduce((sum,item)=>{const p=products.find(x=>x.id===item.productId);return sum+(p?productPrice(p)*item.qty:0)},0)}
+function getShipping(){
+ const coupon=getData(DB.coupon,"");
+ const sub=cartSubtotal();
+ if(coupon && coupon.code===appliedCoupon && coupon.type==="shipping" && sub<=2000) return 0;
+ const pin=document.getElementById("customerPincode")?.value.trim()||"";
+ return Number(shipping.rules?.[pin]??shipping.default??0);
+}
+function couponDiscount(){
+ if(!appliedCoupon)return 0;
+ const coupon=getData(DB.coupon,"");
+ if(!coupon||coupon.code!==appliedCoupon)return 0;
+ const sub=cartSubtotal();
+ if(coupon.type==="flat") return Math.min(sub, Number(coupon.value||400));
+ if(coupon.type==="percent"){
+  const pct=Number(coupon.percent||0);
+  if((pct===30 || pct===40) && sub>2000) return 0;
+  return Math.round(sub*pct/100);
+ }
+ return 0;
+}
+function renderCart(){
+ cart=cart.filter(item=>products.some(p=>p.id===item.productId));
+ document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);
+ const box=document.getElementById("cartItems");
+ if(!cart.length){
+  box.innerHTML='<p class="description" style="padding:25px 0">Your cart is empty. Explore our collections!</p>';
+ }else{
+  box.innerHTML=cart.map(item=>{
+   const p=products.find(x=>x.id===item.productId);
+   return `<div class="cart-item"><img src="${p.image}" alt=""><div class="cart-item-info"><strong>${esc(p.name)}</strong><p>${money(productPrice(p))}</p><div class="qty-row"><button onclick="changeQty('${p.id}',-1)">−</button>${item.qty}<button onclick="changeQty('${p.id}',1)">+</button><button onclick="changeQty('${p.id}',-99)">Remove</button></div></div></div>`;
+  }).join("");
+ }
+ const subtotal=cartSubtotal(),ship=cart.length?getShipping():0,discount=couponDiscount(),total=Math.max(0,subtotal+ship-discount);
+ document.getElementById("cartTotals").innerHTML=`
+ <div>Subtotal: <strong>${money(subtotal)}</strong></div>
+ <div>Shipping: <strong>${ship===0 && cart.length ? "FREE" : money(ship)}</strong></div>
+ <div>Spin & Win Discount: <strong>− ${money(discount)}</strong></div>
+ <hr style="border:0;border-top:1px solid var(--gold);margin:10px 0">
+ <div style="font-size:17px">Grand Total: <strong>${money(total)}</strong></div>
+ ${appliedCoupon?`<p style="color:green">Coupon ${esc(appliedCoupon)} applied!</p>`:""}
+ ${subtotal>2000?`<p style="color:#b38a50;font-weight:600">🎁 Order above ₹2,000! You get a FREE GIFT!</p>`:""}
+ ${(() => {
+  const c = getData(DB.coupon, "");
+  if (!c || c.code !== appliedCoupon) return "";
+  if ((c.percent === 30 || c.percent === 40) && subtotal > 2000) {
+   return `<p style="color:#7a1d2b;font-size:11px">Note: ${c.percent}% OFF applies only on orders up to ₹2,000.</p>`;
+  }
+  if (c.type === "shipping" && subtotal > 2000) {
+   return `<p style="color:#7a1d2b;font-size:11px">Note: Free Shipping coupon applies only on orders up to ₹2,000.</p>`;
+  }
+  return "";
+ })()}
+ <p class="status">Shipping charge is calculated using the pincode entered below.</p>`;
+}
+function updateCart(){renderCart()}
+
+/* === EXACT BURGUNDY + CREAM SPIN WHEEL LOGIC (24-HOUR LIMIT) === */
+const EXACT_REWARDS = {
+  99:  { type: "percent",  value: 40, slice: 4, label: "40% OFF (up to ₹2,000)" },
+  149: { type: "percent",  value: 40, slice: 4, label: "40% OFF (up to ₹2,000)" },
+  249: { type: "percent",  value: 40, slice: 4, label: "40% OFF (up to ₹2,000)" },
+
+  10:  { type: "percent",  value: 30, slice: 3, label: "30% OFF (up to ₹2,000)" },
+  50:  { type: "percent",  value: 30, slice: 3, label: "30% OFF (up to ₹2,000)" },
+  200: { type: "percent",  value: 30, slice: 3, label: "30% OFF (up to ₹2,000)" },
+  600: { type: "percent",  value: 30, slice: 3, label: "30% OFF (up to ₹2,000)" },
+  800: { type: "percent",  value: 30, slice: 3, label: "30% OFF (up to ₹2,000)" },
+
+  500: { type: "flat",     value: 400, slice: 5, label: "₹400 OFF on Any Product" }
+};
+
+function pickRewardBySpinNumber(spinNumber) {
+  const n = ((spinNumber - 1) % 1000) + 1;
+  if (EXACT_REWARDS[n]) return EXACT_REWARDS[n];
+  const mod = n % 3;
+  if (mod === 1) return { type: "percent",  value: 10, slice: 0, label: "10% OFF" };
+  if (mod === 2) return { type: "percent",  value: 20, slice: 1, label: "20% OFF" };
+  return                { type: "shipping", value: 0,  slice: 2, label: "FREE SHIPPING (up to ₹2,000)" };
+}
+
+async function spinWheel() {
+  const lastSpun = Number(getData(DB.spun, 0));
+  const waitMs = 24 * 60 * 60 * 1000;
+  const remaining = waitMs - (Date.now() - lastSpun);
+
+  if (lastSpun && remaining > 0) {
+    const hrs = Math.floor(remaining / (1000 * 60 * 60));
+    const mins = Math.ceil((remaining % (1000 * 60 * 60)) / (1000 * 60));
+    document.getElementById("spinResult").textContent =
+      `You have already spun today! Try again in ${hrs}h ${mins}m.`;
+    return;
+  }
+
+  const button = document.getElementById("spinButton");
+  button.disabled = true;
+
+  let spinNumber = Math.floor(Math.random() * 1000) + 1;
+  try {
+    const { data, error } = await supabaseClient.rpc("claim_spin");
+    if (!error && data) spinNumber = data;
+  } catch (err) {}
+
+  const prize = pickRewardBySpinNumber(spinNumber);
+  const randCode = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const code = prize.type === "flat"
+    ? "OFF400-" + randCode
+    : prize.type === "shipping"
+    ? "FREESHIP-" + randCode
+    : "GLAZORA" + prize.value + "-" + randCode;
+
+  const coupon = {
+    code,
+    type: prize.type,
+    percent: prize.type === "percent" ? prize.value : 0,
+    value: prize.type === "flat" ? prize.value : 0,
+    label: prize.label
+  };
+  saveData(DB.coupon, coupon);
+  saveData(DB.spun, Date.now());
+
+  const sliceCenter = prize.slice * 60 + 30;
+  const targetRotation = 1800 + (360 - sliceCenter);
+  document.getElementById("wheelSvg").style.transform = `rotate(${targetRotation}deg)`;
+
+  setTimeout(() => {
+    document.getElementById("spinResult").innerHTML =
+      `Congratulations! You won <strong>${prize.label}</strong>!<br>Your coupon: <strong>${code}</strong>`;
+    appliedCoupon = code;
+    renderCart();
+  }, 4100);
+}
+
+/* === CHECKOUT: SUPABASE ORDER + WHATSAPP === */
+async function loadOrdersFromSupabase(){
+ const {data,error}=await supabaseClient.from("orders").select("*").order("created_at",{ascending:false});
+ if(error){console.error("Order load error:",error);orders=[];return}
+ orders=data||[];
+}
+document.getElementById("checkoutForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!cart.length){alert("Your cart is empty.");return}
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const pin=document.getElementById("customerPincode").value.trim();
+ const note=document.getElementById("customerNote").value.trim();
+ if(!/^[0-9]{10}$/.test(phone)){alert("Enter a valid 10-digit phone number.");return}
+ if(!/^[0-9]{6}$/.test(pin)){alert("Enter a valid 6-digit pincode.");return}
+ const subtotal=cartSubtotal(),ship=getShipping(),discount=couponDiscount(),total=Math.max(0,subtotal+ship-discount);
+
+ const {data:orderRow,error:ordErr}=await supabaseClient.from("orders").insert([{
+  customer_name:name,mobile:phone,address,pincode:pin,customer_note:note||null,
+  subtotal,discount,shipping_charge:ship,total,coupon_code:appliedCoupon||null,status:"pending"
+ }]).select().single();
+
+ if(!ordErr && orderRow){
+  const itemsPayload=cart.map(item=>{
+   const p=products.find(x=>x.id===item.productId);
+   const unit=productPrice(p);
+   return {order_id:orderRow.id,product_id:p.id,product_name:p.name,quantity:item.qty,unit_price:unit,line_total:unit*item.qty};
+  });
+  await supabaseClient.from("order_items").insert(itemsPayload);
+ }
+
+ const orderId=orderRow?.id?orderRow.id.slice(0,8).toUpperCase():"IG"+Date.now().toString().slice(-6);
+ const lines=cart.map(item=>{
+  const p=products.find(x=>x.id===item.productId);
+  return `${p.name} x ${item.qty} = ${money(productPrice(p)*item.qty)}`;
+ });
+ const message=[
+  "✨ *NEW ORDER - IT'Z GLAZORA* ✨",
+  `Order ID: ${orderId}`,"",
+  "*CUSTOMER DETAILS*",
+  `Name: ${name}`,`Phone: ${phone}`,
+  `Address: ${address}`,`Pincode: ${pin}`,"",
+  "*ORDER ITEMS*",...lines,"",
+  `Subtotal: ${money(subtotal)}`,
+  `Shipping: ${ship===0?"FREE":money(ship)}`,
+  `Discount: ${money(discount)}`,
+  `*TOTAL: ${money(total)}*`,
+  subtotal>2000?"🎁 *FREE GIFT INCLUDED* (Order above ₹2,000)":"",
+  appliedCoupon?`Coupon: ${appliedCoupon}`:"",
+  note?`Note: ${note}`:"",
+  "",
+  "Please confirm this order."
+ ].filter(Boolean).join("\n");
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+ cart=[];saveData(DB.cart,cart);renderAll();closeCart();
+ alert("Your order is saved and ready in WhatsApp!");
+});
+
+/* === ADMIN RENDER === */
+function renderAdmin(){
+ document.getElementById("adminCategoryList").innerHTML=categories.map(c=>`
+ <div class="admin-row"><strong>${esc(c.name)}</strong> <span class="status">${c.active?"ACTIVE":"INACTIVE"} · Order: ${c.sort_order||0}</span><br>
+ ${c.image?`<img src="${c.image}">`:""}
+ <button class="admin-btn secondary" onclick="editCategory('${c.id}')">EDIT</button>
+ <button class="admin-btn secondary" onclick="toggleCategory('${c.id}')">${c.active?"DEACTIVATE":"ACTIVATE"}</button>
+ <button class="admin-btn secondary" onclick="addSubcategory('${c.id}')">ADD SUBCATEGORY</button>
+ <button class="admin-btn danger" onclick="deleteCategory('${c.id}')">DELETE</button>
+ <div class="status" style="margin-top:10px">${(c.subcategories||[]).map(s=>`${esc(s.name)} <button class="admin-btn secondary" onclick="editSubcategory('${c.id}','${s.id}')">Edit</button><button class="admin-btn danger" onclick="deleteSubcategory('${c.id}','${s.id}')">×</button>`).join(" · ")}</div>
+ </div>`).join("")||'<p class="status">No categories added.</p>';
+
+ document.getElementById("productCategory").innerHTML=categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+ updateProductSubcategories();
+ document.getElementById("adminProductList").innerHTML=products.map(p=>`
+ <div class="admin-row"><img src="${p.image}"><strong>${esc(p.name)}</strong><br>
+ ${money(productPrice(p))} · Stock: ${p.stock} · ${p.active?"Active":"Inactive"}<br>
+ <button class="admin-btn secondary" onclick="editProduct('${p.id}')">EDIT</button>
+ <button class="admin-btn danger" onclick="deleteProduct('${p.id}')">DELETE</button>
+ </div>`).join("")||'<p class="status">No products added.</p>';
+
+ document.getElementById("defaultShipping").value=shipping.default??80;
+ document.getElementById("shippingRules").value=Object.entries(shipping.rules||{}).map(([pin,amount])=>`${pin}:${amount}`).join("\n");
+
+ document.getElementById("adminOrdersList").innerHTML=orders.map(o=>`
+ <div class="admin-row"><strong>#${esc((o.id||"").slice(0,8).toUpperCase())}</strong> · ${new Date(o.created_at).toLocaleString("en-IN")}<br>
+ Customer: ${esc(o.customer_name)} · ${esc(o.mobile)}<br>
+ Address: ${esc(o.address)} · ${esc(o.pincode)}<br>
+ Total: <strong>${money(o.total)}</strong> · Status: <span class="status">${esc(o.status)}</span>
+ </div>`).join("")||'<p class="status">No online orders yet.</p>';
+}
+function renderAll(){renderCategories();renderProducts();renderCart();renderAdmin()}
+</script>
+</body>
+</html>
